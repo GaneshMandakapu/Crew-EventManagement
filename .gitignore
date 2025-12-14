@@ -1,0 +1,59 @@
+# .gitignore for Contao Event & Shift Manager
+
+# Composer
+/vendor/
+
+# PHPUnit
+.phpunit.result.cache
+/coverage/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Contao specific (if developing within Contao installation)
+/contao/
+/files/
+/system/
+/templates/
+/web/
+
+# Environment
+.env
+.env.local
+
+# Database
+/var/*.db
+!/var/.gitkeep
+
+# Temporary files
+*.log
+*.tmp
+*.cache
+.phpunit.result.cache
+
+# Generated files
+FILES.txt
+PROJECT_MAP.txt
+show-structure.sh
+
+# Demo and documentation (keeping README.md only)
+demo*.php
+backend-simulator.php
+*_GUIDE.md
+*_SUMMARY.md
+ARCHITECTURE.md
+CHANGELOG.md
+DATABASE.md
+DEVELOPMENT.md
+FEATURES_COMPLETE.md
+INSTALLATION_GUIDE.md
+PROJECT_SUMMARY.md
+QUICKSTART.md

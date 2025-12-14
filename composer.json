@@ -1,0 +1,43 @@
+{
+    "name": "crew/event-shift-manager",
+    "description": "Event & Shift Manager - Clean Contao/Symfony backend project demonstrating domain logic and business rules",
+    "type": "contao-bundle",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Ganesh",
+            "email": "dev@example.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "contao/core-bundle": "^5.0",
+        "symfony/framework-bundle": "^6.0",
+        "symfony/http-client": "^6.0",
+        "doctrine/orm": "^2.14",
+        "doctrine/dbal": "^3.6"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0",
+        "symfony/phpunit-bridge": "^6.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Crew\\EventShiftManager\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Crew\\EventShiftManager\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "contao-manager-plugin": "Crew\\EventShiftManager\\ContaoManager\\Plugin"
+    },
+    "config": {
+        "allow-plugins": {
+            "contao-components/installer": true,
+            "contao/manager-plugin": true
+        }
+    }
+}

@@ -1,0 +1,48 @@
+security:
+    # Password hashing algorithm
+    password_hashers:
+        Crew\EventShiftManager\Domain\Entity\User:
+            algorithm: auto
+            cost: 12
+
+    # User providers
+    providers:
+        app_user_provider:
+            id: Crew\EventShiftManager\Infrastructure\Security\UserProvider
+
+    # Firewalls
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+
+        main:
+            lazy: true
+            provider: app_user_provider
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+                default_target_path: app_dashboard
+            logout:
+                path: app_logout
+                target: app_login
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 604800 # 1 week in seconds
+                path: /
+
+    # Access control
+    access_control:
+        - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/api/public, roles: PUBLIC_ACCESS }
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/events, roles: ROLE_EVENT_MANAGER }
+        - { path: ^/assignments, roles: ROLE_CREW_MANAGER }
+        - { path: ^/, roles: ROLE_USER }
+
+    # Role hierarchy
+    role_hierarchy:
+        ROLE_EVENT_MANAGER: ROLE_USER
+        ROLE_CREW_MANAGER: ROLE_USER
+        ROLE_ADMIN: [ROLE_EVENT_MANAGER, ROLE_CREW_MANAGER]

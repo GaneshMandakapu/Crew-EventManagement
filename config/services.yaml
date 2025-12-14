@@ -1,0 +1,33 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    Crew\EventShiftManager\:
+        resource: '../src/*'
+        exclude:
+            - '../src/Domain/Entity/'
+            - '../src/Domain/ValueObject/'
+            - '../src/CrewEventShiftManagerBundle.php'
+            - '../src/ContaoManager/'
+
+    # Domain Services
+    Crew\EventShiftManager\Domain\Service\ShiftValidator: ~
+    Crew\EventShiftManager\Domain\Service\AssignmentCapacityChecker: ~
+    Crew\EventShiftManager\Domain\Service\EventGuard: ~
+
+    # Application Use Cases
+    Crew\EventShiftManager\Application\UseCase\CreateShift: ~
+    Crew\EventShiftManager\Application\UseCase\CreateAssignment: ~
+
+    # Infrastructure
+    Crew\EventShiftManager\Infrastructure\Webhook\AssignmentWebhookNotifier:
+        arguments:
+            $httpClient: '@http_client'
+            $logger: '@logger'
+
+    # Repositories
+    Crew\EventShiftManager\Infrastructure\Persistence\EventRepository:
+        factory: ['@doctrine.orm.default_entity_manager', 'getRepository']
+        arguments:
+            - 'Crew\EventShiftManager\Domain\Entity\Event'
